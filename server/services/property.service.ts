@@ -102,5 +102,4 @@ function getPropertyBySlug(slug: string) {
 }
 
   return { listProperties, getPropertyBySlug };
-  return { listProperties, getPropertyBySlug };
 }
