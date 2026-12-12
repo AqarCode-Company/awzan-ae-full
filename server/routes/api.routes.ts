@@ -9,8 +9,8 @@ import {
   listLocations,
   listServices,
 } from '../services/catalog.service.ts';
-import { getPropertyBySlug, listProperties, type PropertyQuery } from '../services/property.service.ts';
-import { countStoredLeads, submitLead } from '../services/lead.service.ts';
+import { propertyService, leadService } from '../container.ts';
+import type { PropertyQuery } from '../services/property.service.ts';
 
 export function registerApiRoutes(app: Express): void {
   app.get('/api/health', (_req, res) => {
@@ -66,11 +66,11 @@ export function registerApiRoutes(app: Express): void {
 
   app.get('/api/properties', (req, res) => {
     const query = req.query as Record<string, string | undefined>;
-    res.json(listProperties(query as PropertyQuery));
+    res.json(propertyService.listProperties(query as PropertyQuery));
   });
 
   app.get('/api/properties/:slug', (req, res) => {
-    const result = getPropertyBySlug(req.params.slug);
+    const result = propertyService.getPropertyBySlug(req.params.slug);
     if (!result) {
       res.status(404).json({ error: 'Property not found' });
       return;
@@ -79,7 +79,7 @@ export function registerApiRoutes(app: Express): void {
   });
 
   app.post('/api/leads', (req, res) => {
-    const result = submitLead(req.body);
+    const result = leadService.submitLead(req.body);
     if (!result.success) {
       res.status(400).json({ error: 'Validation failed', errors: result.errors });
       return;
@@ -98,6 +98,6 @@ export function registerApiRoutes(app: Express): void {
   });
 
   app.get('/api/architecture-summary', (_req, res) => {
-    res.json(getArchitectureSummary(countStoredLeads()));
+    res.json(getArchitectureSummary(leadService.countStoredLeads()));
   });
 }
