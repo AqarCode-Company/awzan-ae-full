@@ -1,5 +1,4 @@
 import express from 'express';
-import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
@@ -12,44 +11,12 @@ import {
   SERVICES_DATA,
   VERIFIED_CONTACT,
 } from './src/data/awzanData.ts';
-import type { LeadSubmissionPayload } from './src/types/awzan.ts';
+import { readStoredLeads, writeStoredLead } from './server/storage/leadStore.ts';
+import { sanitizeText } from './server/utils/sanitizeText.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
   throw new Error('PORT must be an integer between 1 and 65535.');
-}
-const LEADS_DIR = path.resolve(process.cwd(), '.data');
-const LEADS_FILE = path.join(LEADS_DIR, 'leads.json');
-
-interface StoredLead extends LeadSubmissionPayload {
-  id: string;
-  submittedAt: string;
-  sourceIpHash: string;
-}
-
-function readStoredLeads(): StoredLead[] {
-  try {
-    if (!fs.existsSync(LEADS_FILE)) return [];
-    const raw = fs.readFileSync(LEADS_FILE, 'utf-8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeStoredLead(lead: StoredLead): void {
-  if (!fs.existsSync(LEADS_DIR)) {
-    fs.mkdirSync(LEADS_DIR, { recursive: true });
-  }
-  const existing = readStoredLeads();
-  existing.unshift(lead);
-  fs.writeFileSync(LEADS_FILE, JSON.stringify(existing.slice(0, 500), null, 2), 'utf-8');
-}
-
-function sanitizeText(value: unknown, maxLength = 500): string {
-  if (typeof value !== 'string') return '';
-  return value.replace(/[<>]/g, '').trim().slice(0, maxLength);
 }
 
 async function startServer() {
