@@ -1,5 +1,6 @@
 import type { LeadSubmissionPayload } from '../../src/types/awzan.ts';
-import type { ILeadRepository } from '../repositories/interfaces/lead.repository.ts';\nimport type { StoredLead } from '../storage/leadStore.ts';
+import type { ILeadRepository } from '../repositories/interfaces/lead.repository.ts';
+import type { StoredLead } from '../storage/leadStore.ts';
 import { sanitizeText } from '../utils/sanitizeText.ts';
 
 export interface LeadSubmissionResult {
@@ -8,7 +9,8 @@ export interface LeadSubmissionResult {
   lead?: StoredLead;
 }
 
-export function createLeadService(repository: ILeadRepository) {\n  function submitLead(input: unknown): LeadSubmissionResult {
+export function createLeadService(repository: ILeadRepository) {
+  function submitLead(input: unknown): LeadSubmissionResult {
   const body = input && typeof input === 'object' ? input as Record<string, unknown> : {};
   const fullName = sanitizeText(body.fullName, 120);
   const email = sanitizeText(body.email, 160);
@@ -49,6 +51,9 @@ export function createLeadService(repository: ILeadRepository) {\n  function sub
   return { success: true, lead };
 }
 
-export function countStoredLeads(): number {
-  return readStoredLeads().length;
+function countStoredLeads(): number {
+  return repository.getAll().length;
+}
+
+  return { submitLead, countStoredLeads };
 }
