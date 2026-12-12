@@ -2,6 +2,12 @@ import express from 'express';
 import http from 'http';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
+import {
+  DEVELOPERS_DATA,
+  LOCATIONS_DATA,
+  SAMPLE_PROPERTIES_DATA,
+  SERVICES_DATA,
+} from './src/data/awzanData.ts';
 import { registerApiRoutes } from './server/routes/api.routes.ts';
 
 const PORT = Number(process.env.PORT || 3000);
