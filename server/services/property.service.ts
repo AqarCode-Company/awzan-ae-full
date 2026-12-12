@@ -19,7 +19,8 @@ export interface PropertyQuery {
   mode?: string;
 }
 
-export function createPropertyService(repository: IPropertyRepository) {\n  function listProperties(query: PropertyQuery) {
+export function createPropertyService(repository: IPropertyRepository) {
+  function listProperties(query: PropertyQuery) {
   if (query.mode === 'live-empty') {
     return {
       items: [],
@@ -88,15 +89,18 @@ export function createPropertyService(repository: IPropertyRepository) {\n  func
   };
 }
 
-export function getPropertyBySlug(slug: string) {
-  const property = SAMPLE_PROPERTIES_DATA.find((item) => item.slug === slug);
+function getPropertyBySlug(slug: string) {
+  const property = repository.getBySlug(slug);
   if (!property) return null;
 
-  const similar = SAMPLE_PROPERTIES_DATA
+  const similar = repository.getAll()
     .filter((item) => item.slug !== property.slug &&
       (item.locationSlug === property.locationSlug || item.transactionType === property.transactionType))
     .slice(0, 3);
 
   return { property, similar };
 }
-\n  return { listProperties, getPropertyBySlug };\n}\n
+
+  return { listProperties, getPropertyBySlug };
+  return { listProperties, getPropertyBySlug };
+}
