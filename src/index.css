@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* AWZAN Brand Tokens — Light Editorial Theme */
+  --awzan-bg: #FAF9F6;
+  --awzan-surface: #FFFFFF;
+  --awzan-surface-muted: #F2EFE9;
+  --awzan-border: rgba(20, 21, 24, 0.1);
+  --awzan-border-strong: rgba(20, 21, 24, 0.2);
+  --awzan-ink: #141518;
+  --awzan-ink-secondary: #484C56;
+  --awzan-ink-muted: #656975;
+  --awzan-gold: #C5A939;
+  --awzan-gold-text: #7D620E;
+  --awzan-gold-hover: #B3972B;
+  --awzan-accent-surface: #18191C;
+  --awzan-accent-ink: #FFFFFF;
+
+  --awzan-scrollbar-track: #EFECE5;
+  --awzan-scrollbar-thumb: rgba(24, 25, 28, 0.22);
+  --awzan-scrollbar-thumb-hover: #9A7D1E;
+
+  --awzan-radius-sm: 0.375rem;
+  --awzan-radius-md: 0.625rem;
+  --awzan-radius-lg: 0.875rem;
+
+  --awzan-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --awzan-duration: 180ms;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* AWZAN Brand Tokens — Dark Luxury Theme (grounded in awzan.org #18191C & #C5A939) */
+  --awzan-bg: #111215;
+  --awzan-surface: #18191C;
+  --awzan-surface-muted: #1F2126;
+  --awzan-border: rgba(255, 255, 255, 0.1);
+  --awzan-border-strong: rgba(255, 255, 255, 0.2);
+  --awzan-ink: #F4F3EF;
+  --awzan-ink-secondary: #B8BBC4;
+  --awzan-ink-muted: #9296A1;
+  --awzan-gold: #C5A939;
+  --awzan-gold-text: #DFC663;
+  --awzan-gold-hover: #D4B94C;
+  --awzan-accent-surface: #C5A939;
+  --awzan-accent-ink: #111215;
+
+  --awzan-scrollbar-track: #141518;
+  --awzan-scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --awzan-scrollbar-thumb-hover: #C5A939;
+}
+
+@layer base {
+  html {
+    background-color: var(--awzan-bg);
+    color: var(--awzan-ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] {
+    font-family: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+  }
+
+  body {
+    background-color: var(--awzan-bg);
+    color: var(--awzan-ink);
+    overflow-x: clip;
+    transition: background-color 220ms var(--awzan-ease), color 220ms var(--awzan-ease);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  .dark body,
+  .dark p,
+  .dark li {
+    letter-spacing: 0.008em;
+  }
+
+  html[dir="rtl"].dark body,
+  html[dir="rtl"].dark p {
+    letter-spacing: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-data {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom Luxury Scrollbars (Arrow-free, transparent track across Chrome, Edge, Safari, and Firefox) */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--awzan-scrollbar-thumb) transparent;
+    }
+
+    .awzan-inner-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--awzan-scrollbar-thumb) transparent;
+    }
+
+    .awzan-carousel-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--awzan-gold) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-button,
+  ::-webkit-scrollbar-button:single-button,
+  ::-webkit-scrollbar-button:double-button,
+  ::-webkit-scrollbar-button:start,
+  ::-webkit-scrollbar-button:end,
+  .awzan-inner-scroll::-webkit-scrollbar-button,
+  .awzan-carousel-scroll::-webkit-scrollbar-button,
+  .awzan-carousel-scroll::-webkit-scrollbar-button:single-button,
+  .awzan-carousel-scroll::-webkit-scrollbar-button:double-button {
+    display: none;
+    width: 0;
+    height: 0;
+    appearance: none;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-corner,
+  .awzan-inner-scroll::-webkit-scrollbar-corner,
+  .awzan-carousel-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--awzan-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    transition: background-color 150ms ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--awzan-scrollbar-thumb-hover);
+  }
+
+  .awzan-inner-scroll {
+    overscroll-behavior: contain;
+  }
+
+  .awzan-inner-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .awzan-inner-scroll::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 4px;
+  }
+
+  .awzan-inner-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--awzan-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 1.5px solid transparent;
+    background-clip: content-box;
+  }
+
+  .awzan-inner-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--awzan-scrollbar-thumb-hover);
+  }
+
+  .awzan-carousel-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .awzan-carousel-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .awzan-carousel-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--awzan-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background-clip: content-box;
+  }
+
+  .awzan-carousel-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--awzan-gold);
+  }
+
+  :focus-visible {
+    outline: 2px solid #C5A939;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
