@@ -14,7 +14,10 @@ import {
 } from './src/data/awzanData.ts';
 import type { LeadSubmissionPayload } from './src/types/awzan.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new Error('PORT must be an integer between 1 and 65535.');
+}
 const LEADS_DIR = path.resolve(process.cwd(), '.data');
 const LEADS_FILE = path.join(LEADS_DIR, 'leads.json');
 
@@ -441,4 +444,7 @@ async function startServer() {
   });
 }
 
-startServer();
+startServer().catch((error: unknown) => {
+  console.error('Failed to start AWZAN server:', error);
+  process.exitCode = 1;
+});
