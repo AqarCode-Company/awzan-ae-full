@@ -1,4 +1,4 @@
-import { SAMPLE_PROPERTIES_DATA } from '../../src/data/awzanData.ts';
+import type { IPropertyRepository } from '../repositories/interfaces/property.repository.ts';
 
 export interface PropertyQuery {
   transactionType?: string;
@@ -19,7 +19,7 @@ export interface PropertyQuery {
   mode?: string;
 }
 
-export function listProperties(query: PropertyQuery) {
+export function createPropertyService(repository: IPropertyRepository) {\n  function listProperties(query: PropertyQuery) {
   if (query.mode === 'live-empty') {
     return {
       items: [],
@@ -32,7 +32,7 @@ export function listProperties(query: PropertyQuery) {
     };
   }
 
-  let results = [...SAMPLE_PROPERTIES_DATA];
+  let results = repository.getAll();
   const {
     transactionType, location, category, developer, furnishing,
     completionStatus, minPrice, maxPrice, bedrooms, bathrooms,
@@ -99,3 +99,4 @@ export function getPropertyBySlug(slug: string) {
 
   return { property, similar };
 }
+\n  return { listProperties, getPropertyBySlug };\n}\n
