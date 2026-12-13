@@ -10,7 +10,7 @@ Luxury UAE real-estate consultancy experience for discovering residential proper
 - Vite 8 and Tailwind CSS 4
 - Express 4 API and Node.js
 - Bun lockfile for reproducible dependency installation
-- Motion, GSAP, and Lucide icons
+- Motion and Lucide icons
 - Local TypeScript data catalogue; no verified live MLS/CRM feed
 
 ## Requirements
