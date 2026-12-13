@@ -1,8 +1,0 @@
-{
-  "name": "AWZAN Real Estate",
-  "description": "Luxury UAE real estate consultancy platform for buying, selling, off-plan investments, property management, and mortgage advisory across Dubai and Abu Dhabi.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}

@@ -8,7 +8,6 @@ import { DrawersOverlay } from './components/properties/DrawersOverlay';
 import { ToastProvider } from './components/ui';
 import { PlatformProvider, usePlatform } from './context/PlatformContext';
 import { AboutPage } from './pages/AboutPage';
-import { ArchitecturePage } from './pages/ArchitecturePage';
 import { ContactPage } from './pages/ContactPage';
 import { DevelopersPage } from './pages/DevelopersPage';
 import { HomePage } from './pages/HomePage';
@@ -36,12 +35,16 @@ function LocaleRedirect({ targetLocale }: { targetLocale: 'en' | 'ar' }) {
 
 function AppShell() {
   const location = useLocation();
+  const { locale } = usePlatform();
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--awzan-bg)] text-[var(--awzan-ink)]">
       <ScrollProgressLine />
       <ScrollToTop />
       <SiteHeader />
+      <p className="px-5 py-2 text-center text-xs border-b border-[var(--awzan-border)]">
+        {locale === 'ar' ? 'نسخة معاينة: العقارات المعروضة أمثلة، ونموذج الاستفسار غير متاح.' : 'Preview: listings are examples and online inquiries are disabled.'}
+      </p>
       <main className="flex-1">
         <PageFade routeKey={location.pathname}>
           <Routes location={location}>
@@ -62,7 +65,6 @@ function AppShell() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
-            <Route path="/architecture" element={<ArchitecturePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </PageFade>

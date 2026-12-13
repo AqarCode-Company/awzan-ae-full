@@ -8,7 +8,7 @@ This document distinguishes what is implemented in the repository from the exter
 |---|---|---|
 | Property catalogue | Static TypeScript sample records | Connect an authorized CRM/MLS/property feed and define a sync strategy |
 | Locations and developers | Static TypeScript sample records | Confirm source-of-truth ownership and update workflow |
-| Lead capture | Express endpoint; local JSON file at `.data/leads.json` | Replace with durable database before real leads |
+| Lead capture | Disabled; the old local JSON write path was removed | Replace with durable database before real leads |
 | Lead administration | No authenticated staff API/UI identified | Build RBAC-protected inbox, assignment, status, notes, export and audit |
 | Email delivery | No provider integration verified | Select transactional email provider and configure verified sender/domain |
 | CRM | No live CRM integration verified | Select CRM and map lead fields, consent, source attribution and lifecycle |
@@ -16,7 +16,7 @@ This document distinguishes what is implemented in the repository from the exter
 | Payments | No payment workflow or gateway integration verified | Not required for lead-generation MVP; if added, use hosted checkout/tokenization and signed webhooks |
 | Maps/geocoding | No live Maps SDK/API integration verified | Add only if map discovery/address autocomplete is a product requirement |
 | Analytics/ads | No verified analytics provider integration | Select analytics and consent-gate non-essential tracking |
-| AI/Gemini | Dependency and AI Studio metadata exist, but no active server-side SDK usage was found in the reviewed application entry points | Remove unused dependency/metadata or implement a real server-side feature with quotas, safety and monitoring |
+| AI/Gemini | Unused dependency and AI Studio metadata removed | Only add an integration when there is a defined server-side feature |
 | File/media storage | Current site assets are bundled in repository | Use object storage/CDN for owner-managed property media at scale |
 | Monitoring | No monitoring/alerting integration verified | Add structured logs, error tracking, uptime checks and alerts |
 
@@ -27,7 +27,7 @@ This document distinguishes what is implemented in the repository from the exter
 ### 1. Hosting and domain
 - Choose a Node.js hosting platform that supports a persistent long-running Express process.
 - Configure Node.js 22.12+ and install dependencies from `bun.lock`.
-- Set `NODE_ENV=production` and the platform-provided `PORT`.
+- Run the built Node server and use the platform-provided `PORT`. The preview intentionally remains `noindex`.
 - Attach the custom domain, enforce HTTPS, and configure DNS.
 - Configure health monitoring against `/api/health`.
 - Keep build output as a deployment artifact; do not commit `dist/` or `dist-server/`.

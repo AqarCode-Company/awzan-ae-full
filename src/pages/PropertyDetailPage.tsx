@@ -37,6 +37,7 @@ import { PropertyCard } from '../components/properties/PropertyCard';
 import { VirtualTourModal } from '../components/properties/VirtualTourModal';
 import { ActionMenu, useToast } from '../components/ui';
 import { usePlatform } from '../context/PlatformContext';
+import { getPreviewProperty } from '../data/previewCatalog';
 import { AMENITIES_DATA, VERIFIED_CONTACT } from '../data/awzanData';
 import { formatCurrency, formatCurrencyAED, formatNumber } from '../i18n/translations';
 import type { PropertyRecord } from '../types/awzan';
@@ -85,28 +86,15 @@ export function PropertyDetailPage() {
 
   useEffect(() => {
     if (!slug) return;
-    let active = true;
     setLoading(true);
     setActiveImageIdx(0);
     setSlideDirection(1);
     setTourOpen(false);
     setLightboxOpen(false);
-    fetch(`/api/properties/${slug}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data) => {
-        if (!active) return;
-        setProperty(data.property);
-        setSimilar(data.similar || []);
-      })
-      .catch(() => {
-        if (active) setProperty(null);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+    const result = getPreviewProperty(slug || '');
+    setProperty(result?.property ?? null);
+    setSimilar(result?.similar ?? []);
+    setLoading(false);
   }, [slug]);
 
   useEffect(() => {

@@ -73,7 +73,7 @@ export const UI_COPY = {
       ctaButton: 'Contact Our Team',
       contactTitle: 'Speak With an Advisor',
       contactSubtitle:
-        'Share your requirements below or connect directly on WhatsApp for verified UAE property guidance.',
+        'Connect directly by phone, email, or WhatsApp for UAE property guidance. Online inquiries are not available in this preview.',
     },
     whyItems: [
       {
@@ -123,7 +123,7 @@ export const UI_COPY = {
       inquirySubtitle: 'Confirm current market availability and private viewing times with AWZAN.',
       emptyTitle: 'No Live MLS Listings Published Yet',
       emptyDesc:
-        'AWZAN Real Estate verifies each residence directly with owners and developers prior to publication. Switch to Sample Showcase to explore illustrative residences, or send an inquiry for private off-market options.',
+        'Listings on this preview are illustrative samples. Contact the AWZAN office directly for current availability.',
       showSampleBtn: 'View Sample Showcase',
       resetFilters: 'Reset Filters',
     },
@@ -230,7 +230,7 @@ export const UI_COPY = {
       ctaButton: 'تواصل مع فريقنا',
       contactTitle: 'تحدث مع مستشار عقاري',
       contactSubtitle:
-        'أرسل متطلباتك عبر النموذج أدناه أو تواصل مباشرة عبر واتساب للحصول على استشارة موثوقة.',
+        'تواصل مباشرة عبر الهاتف أو البريد الإلكتروني أو واتساب للحصول على استشارة عقارية. نموذج الاستفسار غير متاح في هذه النسخة.',
     },
     whyItems: [
       {

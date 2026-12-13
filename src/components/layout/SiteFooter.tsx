@@ -124,9 +124,6 @@ export function SiteFooter() {
             <Link to="/terms" className="hover:text-[var(--awzan-ink)] transition-colors">
               {t.footer.terms}
             </Link>
-            <Link to="/architecture" className="hover:text-[var(--awzan-ink)] transition-colors">
-              {t.footer.architecture}
-            </Link>
             <button
               type="button"
               onClick={() => setCookieModalOpen(true)}

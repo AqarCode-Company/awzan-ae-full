@@ -20,7 +20,7 @@ import {
   Waves,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArchitecturalImage } from '../components/common/ArchitecturalImage';
 import { SeoHead } from '../components/common/SeoHead';
@@ -50,33 +50,13 @@ import {
   SERVICES_DATA,
   VERIFIED_CONTACT,
 } from '../data/awzanData';
-import type { PropertyRecord } from '../types/awzan';
 
 export function HomePage() {
   const { locale, dir, t } = usePlatform();
   const carouselRef = useRef<HTMLDivElement>(null);
-  const [featuredProperties, setFeaturedProperties] = useState<PropertyRecord[]>(
-    SAMPLE_PROPERTIES_DATA.slice(0, 3)
-  );
+  const featuredProperties = SAMPLE_PROPERTIES_DATA.slice(0, 3);
 
   const DirectionalArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/properties?limit=3')
-      .then((r) => r.json())
-      .then((data) => {
-        if (active && Array.isArray(data.items) && data.items.length > 0) {
-          setFeaturedProperties(data.items);
-        }
-      })
-      .catch(() => {
-        // Fallback already initialized with verified sample records
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const scrollCarousel = (direction: 'prev' | 'next') => {
     if (!carouselRef.current) return;
