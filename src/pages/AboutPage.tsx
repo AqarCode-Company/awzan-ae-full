@@ -9,7 +9,7 @@ import {
   StaggerGrid,
 } from '../components/motion/MotionPrimitives';
 import { usePlatform } from '../context/PlatformContext';
-import { CONTENT_MIGRATION_INVENTORY, VERIFIED_CONTACT } from '../data/awzanData';
+import { VERIFIED_CONTACT } from '../data/awzanData';
 
 export function AboutPage() {
   const { locale, t } = usePlatform();
@@ -65,53 +65,6 @@ export function AboutPage() {
           </div>
         </EditorialReveal>
 
-        <EditorialReveal className="space-y-6 pt-10 border-t border-[var(--awzan-border)]">
-          <div className="max-w-3xl space-y-2">
-            <h2 className="text-2xl font-bold text-[var(--awzan-ink)]">
-              {locale === 'ar'
-                ? 'تقرير فحص الموقع السابق وجرد المحتوى'
-                : 'Website Audit & Content Migration Inventory'}
-            </h2>
-            <p className="text-sm text-[var(--awzan-ink-secondary)] leading-relaxed">
-              {locale === 'ar'
-                ? 'توثيق شفاف لما تم التحقق منه وتصحيحه من الموقع الأصلي (awzan.org) دون اختلاق بيانات غير موثقة.'
-                : 'Verified content inventory documenting assets, corrected technical defects, and preserved business records migrated from awzan.org.'}
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-xl border border-[var(--awzan-border)] bg-[var(--awzan-surface)]">
-            <table className="w-full text-start border-collapse min-w-[760px]">
-              <thead>
-                <tr className="border-b border-[var(--awzan-border)] bg-[var(--awzan-surface-muted)]/60 text-xs font-semibold text-[var(--awzan-ink)]">
-                  <th className="py-3.5 px-4 text-start">{locale === 'ar' ? 'المصدر الأصلي' : 'Original Source'}</th>
-                  <th className="py-3.5 px-4 text-start">{locale === 'ar' ? 'النوع' : 'Asset Type'}</th>
-                  <th className="py-3.5 px-4 text-start">{locale === 'ar' ? 'القسم' : 'Page'}</th>
-                  <th className="py-3.5 px-4 text-start">{locale === 'ar' ? 'الحالة السابقة' : 'Audit Status'}</th>
-                  <th className="py-3.5 px-4 text-start">{locale === 'ar' ? 'حالة الترحيل' : 'Migration'}</th>
-                  <th className="py-3.5 px-4 text-start">{locale === 'ar' ? 'التفاصيل' : 'Engineering Notes'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--awzan-border)] text-xs">
-                {CONTENT_MIGRATION_INVENTORY.map((row) => (
-                  <tr key={row.id} className="align-top">
-                    <td className="py-3.5 px-4 font-mono-data text-[11px] text-[var(--awzan-ink)] break-all max-w-[200px]" dir="ltr">
-                      {row.originalUrl}
-                    </td>
-                    <td className="py-3.5 px-4 text-[var(--awzan-ink-secondary)] whitespace-nowrap">{row.assetType}</td>
-                    <td className="py-3.5 px-4 text-[var(--awzan-ink)] font-medium">{row.associatedPage}</td>
-                    <td className="py-3.5 px-4 text-[var(--awzan-gold-text)] font-medium whitespace-nowrap">
-                      {row.verificationStatus}
-                    </td>
-                    <td className="py-3.5 px-4 text-[var(--awzan-ink)] whitespace-nowrap">{row.migrationStatus}</td>
-                    <td className="py-3.5 px-4 text-[var(--awzan-ink-secondary)] leading-relaxed max-w-sm">
-                      {row.notes[locale]}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </EditorialReveal>
       </div>
     </div>
   );

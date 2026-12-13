@@ -1,5 +1,5 @@
 import { LayoutGrid, List, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/common/PageHeader';
 import { SeoHead } from '../components/common/SeoHead';
@@ -9,7 +9,7 @@ import { PropertyCard } from '../components/properties/PropertyCard';
 import { Button, EmptyState, SegmentedControl, SelectDropdown, TextInput } from '../components/ui';
 import { usePlatform } from '../context/PlatformContext';
 import { DEVELOPERS_DATA, LOCATIONS_DATA } from '../data/awzanData';
-import type { PropertyRecord } from '../types/awzan';
+import { searchPreviewCatalog } from '../data/previewCatalog';
 
 interface PropertiesPageProps {
   presetTransaction?: 'buy' | 'rent';
@@ -21,11 +21,6 @@ export function PropertiesPage({ presetTransaction }: PropertiesPageProps) {
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [items, setItems] = useState<PropertyRecord[]>([]);
-  const [total, setTotal] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
 
   const transactionType = presetTransaction || searchParams.get('transactionType') || 'all';
   const location = searchParams.get('location') || 'all';
@@ -75,74 +70,10 @@ export function PropertiesPage({ presetTransaction }: PropertiesPageProps) {
     setSearchParams(new URLSearchParams());
   };
 
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(null);
-
-    const apiParams = new URLSearchParams();
-    if (transactionType !== 'all') apiParams.set('transactionType', transactionType);
-    if (location !== 'all') apiParams.set('location', location);
-    if (category !== 'all') apiParams.set('category', category);
-    if (developer !== 'all') apiParams.set('developer', developer);
-    if (minPrice) apiParams.set('minPrice', minPrice);
-    if (maxPrice) apiParams.set('maxPrice', maxPrice);
-    if (bedrooms !== 'all') apiParams.set('bedrooms', bedrooms);
-    if (bathrooms !== 'all') apiParams.set('bathrooms', bathrooms);
-    if (minArea) apiParams.set('minArea', minArea);
-    if (furnishing !== 'all') apiParams.set('furnishing', furnishing);
-    if (completionStatus !== 'all') apiParams.set('completionStatus', completionStatus);
-    if (q) apiParams.set('q', q);
-    apiParams.set('sort', sort);
-    apiParams.set('page', String(page));
-    apiParams.set('limit', '6');
-    apiParams.set('mode', dataMode);
-
-    fetch(`/api/properties?${apiParams.toString()}`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load properties');
-        return res.json();
-      })
-      .then((data) => {
-        if (!active) return;
-        setItems(data.items || []);
-        setTotal(data.total || 0);
-        setTotalPages(data.totalPages || 1);
-      })
-      .catch(() => {
-        if (active) {
-          setError(
-            locale === 'ar'
-              ? 'تعذر تحميل العقارات حالياً. يرجى المحاولة مجدداً.'
-              : 'Unable to load property listings right now.'
-          );
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [
-    transactionType,
-    location,
-    category,
-    developer,
-    minPrice,
-    maxPrice,
-    bedrooms,
-    bathrooms,
-    minArea,
-    furnishing,
-    completionStatus,
-    q,
-    sort,
-    page,
-    dataMode,
-    locale,
-  ]);
+  const { items, total, totalPages } = searchPreviewCatalog({
+    transactionType, location, category, developer, minPrice, maxPrice, bedrooms, bathrooms,
+    minArea, furnishing, completionStatus, q, sort, page: String(page), limit: '6', mode: dataMode,
+  });
 
   const pageTitle =
     presetTransaction === 'buy'
@@ -172,8 +103,8 @@ export function PropertiesPage({ presetTransaction }: PropertiesPageProps) {
         title={pageTitle}
         subtitle={
           locale === 'ar'
-            ? 'تصفح نماذج العرض المرتبطة بالمناطق والمطورين المعتمدين، أو استعرض حالة القوائم الحية وتواصل مباشرة مع مستشاري أوزان.'
-            : 'Filter illustrative portfolio records across verified UAE communities or inspect live MLS readiness and request verified units directly.'
+            ? 'تصفح سجلات عرض توضيحية في مجتمعات الإمارات. لا تتوفر قوائم حية في هذه النسخة؛ تواصل مع المكتب مباشرة لمعرفة الوحدات الحالية.'
+            : 'Browse illustrative sample records across UAE communities. Live availability is not connected in this preview; contact the office directly for current units.'
         }
         breadcrumbs={[{ label: t.nav.properties }]}
       />
@@ -428,26 +359,7 @@ export function PropertiesPage({ presetTransaction }: PropertiesPageProps) {
           </aside>
 
           <div className="lg:col-span-9 space-y-6">
-            {loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {[1, 2, 3, 4].map((n) => (
-                  <div
-                    key={n}
-                    className="h-96 rounded-xl border border-[var(--awzan-border)] bg-[var(--awzan-surface)] animate-pulse"
-                  />
-                ))}
-              </div>
-            ) : error ? (
-              <EmptyState
-                title={locale === 'ar' ? 'تعذر التحميل' : 'Unable to Load'}
-                description={error}
-                actions={
-                  <Button variant="primary" size="md" onClick={() => updateFilter('mode', 'sample')}>
-                    {t.property.resetFilters}
-                  </Button>
-                }
-              />
-            ) : items.length === 0 ? (
+            {items.length === 0 ? (
               <EmptyState
                 title={
                   dataMode === 'live-empty'
